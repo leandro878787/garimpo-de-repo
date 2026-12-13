@@ -46,6 +46,7 @@
   .chip:active{transform:translateY(1px)}
 
   .wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .mono{font-family:var(--mono)}
 
   /* topo */
@@ -115,7 +116,7 @@
     background-repeat:no-repeat;background-position:right 14px center}
   select:focus{border-color:var(--pink)}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
-  .chip{border:1px solid var(--line);background:#2E0F44;color:var(--dim);border-radius:999px;padding:7px 13px;cursor:pointer;
+  .chip{border:1px solid var(--line);background:#2E0F44;color:var(--dim);border-radius:999px;padding:7px 13px;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;
     font-family:var(--mono);font-size:11px;letter-spacing:.05em;transition:.18s}
   .chip:hover{color:var(--ink);border-color:var(--line2)}
   .chip.on{background:var(--pink);border-color:var(--pink);color:#2A0B3D;font-weight:700}
@@ -169,7 +170,7 @@
   .details li::before{content:"›";position:absolute;left:2px;top:-1px;color:var(--pink);font-family:var(--mono);font-weight:700}
   .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
   .actions .btn{padding:11px 15px;font-size:11px}
-  .close{position:absolute;top:10px;right:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);
+  .close{position:absolute;top:8px;right:8px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);
     background:rgba(42,11,61,.85);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;line-height:1}
   .close:hover{border-color:var(--pink);color:var(--pink)}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:var(--mint);color:#2A0B3D;
@@ -209,6 +210,7 @@
     .player video{max-height:54vh}
     .details{max-height:none;padding:20px}
     .details h2{font-size:36px}
+    .chip{min-height:44px}
   }
   @media (max-width:430px){
     .grid{grid-template-columns:1fr}
@@ -277,6 +279,7 @@
   </section>
 
   <section id="achados">
+    <h2 class="sr-only">Achados de código aberto</h2>
     <div class="toolbar">
       <label class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -542,10 +545,22 @@ function render(animate){
   }
 }
 
-let modalTl = null, closing = false;
+let modalTl = null, closing = false, lastFocus = null;
+
+function trapFocus(e){
+  if (e.key !== "Tab" || modal.hidden) return;
+  const f = [...modal.querySelectorAll('a[href], button:not([disabled]), select, textarea, input, [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+document.addEventListener("keydown", trapFocus);
 
 function openModal(id){
   const r = REPOS.find(x => x.id === id); if(!r) return;
+  lastFocus = document.activeElement;
   current = r;
   document.getElementById("m-ep").textContent = `${r.ep} · ${r.platforms}`;
   document.getElementById("m-title").textContent = r.name;
@@ -576,6 +591,7 @@ function openModal(id){
   } else {
     modal.classList.remove("gsap");
   }
+  requestAnimationFrame(() => modal.querySelector(".close").focus({ preventScroll: true }));
 }
 
 function closeModal(){
@@ -587,6 +603,7 @@ function closeModal(){
     document.body.style.overflow = "";
     current = null;
     closing = false;
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
   };
   if (modalTl && window.gsap) {
     closing = true;
