@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Garimpo de Repo — achados de código aberto</title>
+<meta name="description" content="Todos os repositórios que já passaram pelo Garimpo de Repo: estrelas, licença, linguagem, vídeo e link direto para o GitHub." />
+<meta property="og:title" content="Garimpo de Repo — achados de código aberto" />
+<meta property="og:description" content="Os repositórios que já passaram pelo canal, num lugar só." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="logo.jpg" />
+<meta name="theme-color" content="#2A0B3D" />
+<link rel="icon" href="favicon.png" />
+<style>
+  @font-face{font-family:'Inter';src:url("fonts/inter-latin.woff2") format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+  @font-face{font-family:'Inter';src:url("fonts/inter-latin-ext.woff2") format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+  :root{
+    --bg:#2A0B3D; --panel:#33114A; --panel2:#3B1554; --line:#4A2A5E; --line2:#5A3670;
+    --ink:#F6ECF4; --dim:#D8C4D6; --mut:#B79BB0;
+    --pink:#FF5A36; --pink2:#FF7A5C; --mint:#FFB020; --amber:#FFB020;
+    --display:"Inter","Segoe UI",sans-serif;
+    --sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(255,90,54,.14), transparent 65%),
+      radial-gradient(50% 40% at 85% 30%, rgba(255,176,32,.05), transparent 70%);}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4;
+    background-image:radial-gradient(rgba(246,236,244,.22) 1.1px, transparent 1.4px);
+    background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(120% 85% at 50% 0%, #000 15%, transparent 72%);
+            mask-image:radial-gradient(120% 85% at 50% 0%, #000 15%, transparent 72%);}
+  a{color:inherit}
+  ::selection{background:var(--pink);color:#2A0B3D}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+  .mono{font-family:var(--mono)}
+
+  /* topo */
+  header{position:sticky;top:0;z-index:40;background:rgba(42,11,61,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:18px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .brand .logo{width:38px;height:38px;border-radius:10px;display:block;border:1px solid rgba(246,236,244,.18);box-shadow:0 4px 18px rgba(24,6,36,.45)}
+  .brand em{font-style:normal;color:var(--pink)}
+  .bar nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .bar nav a{text-decoration:none}
+  .bar nav a:hover{color:var(--ink)}
+  .ig-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;color:var(--ink);
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-decoration:none;transition:.2s;background:#35124D}
+  .ig-btn:hover{border-color:var(--pink);box-shadow:0 0 22px rgba(255,90,54,.25)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:74px 0 46px}
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:26px;height:1px;background:var(--pink)}
+  h1{font-family:var(--display);font-weight:900;font-size:clamp(46px,6.4vw,84px);line-height:.94;letter-spacing:-.045em;margin:18px 0 20px}
+  h1 .pink{color:var(--pink);text-shadow:0 0 34px rgba(255,90,54,.45)}
+  .lede{color:var(--dim);font-size:17px;max-width:560px;margin:0 0 26px}
+  .lede b{color:var(--ink);font-weight:600}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:11px;padding:13px 20px;text-decoration:none;
+    font-family:var(--sans);font-size:13px;letter-spacing:-.01em;font-weight:700;transition:.2s;border:1px solid transparent;cursor:pointer}
+  .btn.pink{background:var(--pink);color:#2A0B3D;box-shadow:0 0 26px rgba(255,90,54,.35)}
+  .btn.pink:hover{background:var(--pink2);box-shadow:0 0 36px rgba(255,90,54,.5)}
+  .btn.ghost{border-color:var(--line2);color:var(--ink);background:#35124D}
+  .btn.ghost:hover{border-color:var(--pink)}
+
+  .stack{position:relative;height:440px}
+  .stack .ph{position:absolute;width:210px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line2);
+    box-shadow:0 30px 60px rgba(0,0,0,.6);background:#000}
+  .stack .ph img{width:100%;height:100%;object-fit:cover}
+  .stack .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(42,11,61,.55)}
+  .stack .a{left:6%;top:12%;transform:rotate(-8deg)}
+  .stack .b{left:31%;top:0;z-index:2;transform:rotate(2deg);width:230px}
+  .stack .c{right:4%;top:19%;transform:rotate(9deg)}
+  .stack .glow{position:absolute;inset:auto;left:50%;top:50%;width:340px;height:340px;transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,90,54,.28), transparent 65%);filter:blur(20px);z-index:0}
+  .stack .brandbadge{position:absolute;right:0;bottom:2%;width:112px;height:112px;border-radius:26px;overflow:hidden;
+    border:1px solid rgba(246,236,244,.22);box-shadow:0 18px 44px rgba(24,6,36,.65), 0 0 32px rgba(255,90,54,.22);
+    transform:rotate(7deg);z-index:6;background:#2A0B3D}
+  .stack .brandbadge img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0 0}
+  .stat{background:#2E0F44;padding:18px 20px}
+  .stat b{display:block;font-family:var(--display);font-weight:900;font-size:32px;letter-spacing:-.03em;color:var(--ink);line-height:1}
+  .stat b small{font-family:var(--mono);font-size:12px;color:var(--pink);margin-left:3px}
+  .stat span{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+
+  /* toolbar */
+  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:44px 0 20px}
+  .search{flex:1 1 280px;display:flex;align-items:center;gap:10px;border:1px solid var(--line2);background:#2E0F44;border-radius:10px;padding:0 14px;height:46px}
+  .search:focus-within{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,90,54,.1)}
+  .search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font-family:var(--sans);font-size:14px}
+  .search input::placeholder{color:var(--mut)}
+  .search svg{flex:none;color:var(--mut)}
+  select{height:46px;background:#2E0F44;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:0 12px;
+    font-family:var(--mono);font-size:12px;outline:0;cursor:pointer}
+  select:focus{border-color:var(--pink)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+  .chip{border:1px solid var(--line);background:#2E0F44;color:var(--dim);border-radius:999px;padding:7px 13px;cursor:pointer;
+    font-family:var(--mono);font-size:11px;letter-spacing:.05em;transition:.18s}
+  .chip:hover{color:var(--ink);border-color:var(--line2)}
+  .chip.on{background:var(--pink);border-color:var(--pink);color:#2A0B3D;font-weight:700}
+  .count{font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.08em;margin-left:auto;white-space:nowrap}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.22s;cursor:pointer}
+  .card:hover{transform:translateY(-5px);border-color:rgba(255,90,54,.55);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 30px rgba(255,90,54,.12)}
+  .cover{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+  .cover img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .5s;display:block}
+  .card:hover .cover img{transform:scale(1.05)}
+  .cover::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(24,6,36,.35);pointer-events:none}
+  .tags{display:flex;align-items:center;gap:6px;margin:0 0 10px}
+  .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;padding:3px 7px;border-radius:5px;
+    border:1px solid var(--line);color:var(--dim);background:var(--panel2);white-space:nowrap}
+  .tag.ep{background:var(--pink);border-color:var(--pink);color:#2A0B3D;font-weight:700}
+  .tag.lic{margin-left:auto;font-size:9px}
+  .card-body{padding:13px 15px 15px}
+  .card-body .owner{font-family:var(--mono);font-size:10px;color:var(--mut);letter-spacing:.05em}
+  .card-body h3{font-family:var(--sans);font-weight:800;font-size:23px;line-height:1.05;margin:2px 0 8px;letter-spacing:-.03em}
+  .hook{font-size:14px;color:#E2D1E0;margin:0 0 10px;min-height:42px}
+  .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--mut)}
+  .meta .star{color:var(--amber);font-weight:700}
+  .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+  .meta .go{margin-left:auto;color:var(--pink);opacity:0;transform:translateX(-4px);transition:.2s}
+  .card:hover .meta .go{opacity:1;transform:none}
+  .empty{grid-column:1/-1;border:1px dashed var(--line2);border-radius:14px;padding:56px 20px;text-align:center;color:var(--mut);font-family:var(--mono);font-size:13px}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px}
+  .modal[hidden]{display:none}
+  .modal-bg{position:absolute;inset:0;background:rgba(24,6,36,.82);backdrop-filter:blur(8px)}
+  .sheet{position:relative;width:min(1020px,100%);max-height:90vh;display:grid;grid-template-columns:340px 1fr;gap:0;
+    background:#2E0F44;border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.75);
+    animation:in .22s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .player{background:#101C26;position:relative;display:flex;align-items:center;justify-content:center;min-height:420px}
+  .player video{width:100%;height:100%;max-height:90vh;object-fit:contain;display:block;background:#101C26}
+  .details{padding:26px 26px 22px;overflow-y:auto;max-height:90vh}
+  .details .ep-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--pink);text-transform:uppercase}
+  .details h2{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;margin:8px 0 4px;letter-spacing:-.035em}
+  .details .repo{font-family:var(--mono);font-size:11.5px;color:var(--mut);word-break:break-all}
+  .facts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+  .fact{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);background:#35124D;border-radius:6px;padding:4px 8px;color:var(--dim)}
+  .fact b{color:var(--ink);font-weight:600}
+  .details p.blurb{color:#E7D8E5;font-size:14.5px;margin:0 0 14px}
+  .details ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:7px}
+  .details li{position:relative;padding-left:18px;font-size:13.5px;color:#D3BED1}
+  .details li::before{content:"›";position:absolute;left:2px;top:-1px;color:var(--pink);font-family:var(--mono);font-weight:700}
+  .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+  .actions .btn{padding:11px 15px;font-size:11px}
+  .close{position:absolute;top:10px;right:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);
+    background:rgba(42,11,61,.85);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;line-height:1}
+  .close:hover{border-color:var(--pink);color:var(--pink)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:var(--mint);color:#2A0B3D;
+    font-family:var(--mono);font-size:12px;font-weight:700;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:100}
+  .toast.on{opacity:1;transform:translateX(-50%)}
+
+  /* footer */
+  footer{margin-top:70px;border-top:1px solid var(--line);padding:38px 0 50px;color:var(--mut);font-size:13px}
+  .foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot .f-brand{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .foot .f-brand img{width:30px;height:30px;border-radius:8px;border:1px solid rgba(246,236,244,.18)}
+  .foot .f-brand em{font-style:normal;color:var(--pink)}
+  .foot .note{max-width:520px;line-height:1.6}
+  .foot .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .foot a{color:var(--dim);text-decoration:none}
+  .foot a:hover{color:var(--pink)}
+
+  @media (max-width:1024px){
+    .hero{grid-template-columns:1fr;gap:26px;padding-top:52px}
+    .stack{height:360px;max-width:460px}
+    .stack .ph{width:160px}.stack .b{width:180px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 16px}
+    .bar nav a:not(.ig-btn){display:none}
+    .hero{padding-top:38px}
+    .lede{font-size:15.5px}
+    .stats{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:1fr 1fr;gap:12px}
+    .cover .name h3{font-size:23px}
+    .hook{font-size:12.5px;min-height:0}
+    .card-body{padding:11px 12px 12px}
+    .count{display:none}
+    .sheet{grid-template-columns:1fr;max-height:94vh;overflow-y:auto}
+    .player{min-height:0;max-height:54vh}
+    .player video{max-height:54vh}
+    .details{max-height:none;padding:20px}
+    .details h2{font-size:36px}
+  }
+  @media (max-width:430px){
+    .grid{grid-template-columns:1fr}
+    .cover{aspect-ratio:3/4}
+    .stack{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img class="logo" src="logo-mark.png" alt="" /> Garimpo <em>de Repo</em></a>
+    <nav>
+      <a href="#achados">Achados</a>
+      <a href="https://github.com/localsend/localsend" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="ig-btn" href="https://www.instagram.com/garimpoderepo/" target="_blank" rel="noopener" aria-label="Instagram do Garimpo de Repo">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+        @garimpoderepo
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <div class="kicker">Achados de código aberto</div>
+      <h1>Todo achado,<br><span class="pink">num lugar só.</span></h1>
+      <p class="lede">Os repositórios que já passaram pelo <b>Garimpo de Repo</b> — com estrelas, licença, linguagem, o vídeo do episódio e o link direto pro GitHub. <b>Sem cadastro, sem enrolação.</b></p>
+      <div class="hero-cta">
+        <a class="btn pink" href="#achados">Ver os 12 achados ↓</a>
+        <a class="btn ghost" href="https://www.instagram.com/garimpoderepo/" target="_blank" rel="noopener">Seguir no Instagram ↗</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="ph a"><img src="capas/localsend.jpg" alt="" /></div>
+      <div class="ph b"><img src="capas/retroarch.jpg" alt="" /></div>
+      <div class="ph c"><img src="capas/vphone.jpg" alt="" /></div>
+      <div class="brandbadge"><img src="logo-mark.png" alt="" /></div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Números do canal">
+    <div class="stat"><b id="st-repos">0</b><span>repositórios</span></div>
+    <div class="stat"><b id="st-eps">0</b><span>episódios</span></div>
+    <div class="stat"><b id="st-stars">0</b><span>estrelas somadas</span></div>
+    <div class="stat"><b>100<small>%</small></b><span>código aberto</span></div>
+  </section>
+
+  <section id="achados">
+    <div class="toolbar">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar repo, linguagem, ideia…" autocomplete="off" aria-label="Buscar repositório" />
+      </label>
+      <select id="sort" aria-label="Ordenar">
+        <option value="ep">Episódio (novo primeiro)</option>
+        <option value="stars">Mais estrelas</option>
+        <option value="az">A–Z</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <div class="f-brand"><img src="logo-mark.png" alt="" /> Garimpo <em>de Repo</em></div>
+        <div style="margin-top:6px">Um achado de código aberto por dia.</div>
+      </div>
+      <div class="note">
+        Estrelas, forks e licenças conferidos na API do GitHub em <b>13/12/2026</b>. Os números podem mudar — o link do repo é sempre a fonte.
+        <br />Vídeos e capas são do próprio canal.
+      </div>
+      <div class="right">
+        <a class="ig-btn" href="https://www.instagram.com/garimpoderepo/" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="close" data-close aria-label="Fechar">×</button>
+    <div class="player"><video id="m-video" controls playsinline preload="none"></video></div>
+    <div class="details">
+      <div class="ep-label" id="m-ep"></div>
+      <h2 id="m-title"></h2>
+      <div class="repo" id="m-repo"></div>
+      <div class="facts" id="m-facts"></div>
+      <p class="blurb" id="m-blurb"></p>
+      <ul id="m-bullets"></ul>
+      <div class="actions">
+        <a class="btn pink" id="m-github" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+        <a class="btn ghost" id="m-site" target="_blank" rel="noopener" hidden>Site oficial ↗</a>
+        <button class="btn ghost" id="m-copy">Copiar link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Link copiado</div>
+
+<script>
+const REPOS = [
+  {
+    id:"localsend", name:"LocalSend", owner:"localsend", repo:"localsend/localsend",
+    ep:"EP 02", epNum:2, cat:"Arquivos", stars:103656, forks:6047, license:"Apache-2.0", lang:"Dart",
+    platforms:"Windows · macOS · Linux · Android · iOS", site:"https://localsend.org", video:"videos/localsend.mp4", cover:"capas/localsend.jpg",
+    hook:"O AirDrop que funciona em iPhone, Android, Windows, Mac e Linux.",
+    blurb:"Troca arquivos entre os aparelhos na mesma rede — sem cabo, sem conta e sem nuvem.",
+    bullets:["Sem cadastro e sem internet externa: os dois na mesma rede bastam","Foto, vídeo, pasta, qualquer arquivo, no tamanho original","Nada passa por servidor: funciona até sem internet externa","Velocidade da própria rede, bem mais rápido que nuvem","Windows, macOS, Linux, Android e iPhone na mesma conversa"]
+  },
+  {
+    id:"upscayl", name:"Upscayl", owner:"upscayl", repo:"upscayl/upscayl",
+    ep:"EP 03", epNum:3, cat:"IA & Imagem", stars:54271, forks:2908, license:"AGPL-3.0", lang:"TypeScript",
+    platforms:"Windows · macOS · Linux", site:"https://upscayl.org", video:"videos/upscayl.mp4", cover:"capas/upscayl.jpg",
+    hook:"A foto de 125×75 pixels que virou nítida de novo.",
+    blurb:"Amplia imagens até 16× com IA rodando 100% offline na sua máquina.",
+    bullets:["Antes/depois em árvore, montanha e graffiti","Grátis e open source (AGPL-3.0)","Roda offline: sua foto não vai pra nuvem","Amplia várias imagens de uma vez, em lote","Windows, macOS e Linux"]
+  },
+  {
+    id:"muelle", name:"Muelle", owner:"crafter-station", repo:"crafter-station/Muelle",
+    ep:"EP 04", epNum:4, cat:"Sistema", stars:1232, forks:110, license:"MIT", lang:"Rust",
+    platforms:"Windows 10 · Windows 11", site:"https://muelle.crafter.run", video:"videos/muelle.mp4", cover:"capas/muelle.jpg",
+    hook:"A dock do Mac, com vidro e efeito genie, dentro do Windows.",
+    blurb:"Troca a barra de tarefas do Windows 10/11 por uma dock estilo macOS, leve e nativa.",
+    bullets:["Os ícones crescem conforme o mouse passa","Janela minimiza com efeito genie","5 estilos de vidro (claro, escuro, fosco, limpo e liquid)","Menu bar opcional no topo","MIT, feito em Rust, leve e não trava o PC"]
+  },
+  {
+    id:"opengame", name:"OpenGame", owner:"nexu-io", repo:"nexu-io/opengame",
+    ep:"EP 05", epNum:5, cat:"Jogos", stars:6802, forks:1026, license:"Apache-2.0", lang:"TypeScript",
+    platforms:"Node 22+ · Unity · Unreal · three.js", site:"", video:"videos/opengame.mp4", cover:"capas/opengame.jpg",
+    hook:"O agente escreve o jogo. Você só dá o prompt.",
+    blurb:"Plugue seu agente de IA (Claude Code, Codex, DeepSeek…) e monte jogos em Unity, Unreal ou three.js a partir de uma frase.",
+    bullets:["25 templates jogáveis: 3D, voxel, anime, pixel e 9:16","Pipeline: criar → checar lógica → playtest headless → capa/trailer","Publica em 9 plataformas (itch.io, Telegram, WeChat, Douyin…)","Exporta playable ads 9:16","Apache-2.0, roda local com a sua chave (BYOK)","Pede Node 22+, Git LFS e um agente configurado"]
+  },
+  {
+    id:"vphone", name:"vphone-windows", owner:"atomsprout", repo:"atomsprout/vphone-windows",
+    ep:"EP 06", epNum:6, cat:"Sistema", stars:2103, forks:238, license:"MIT (código)", lang:"Swift",
+    platforms:"Windows x86-64", site:"https://atomsprout.com/vphone-windows/", video:"videos/vphone.mp4", cover:"capas/vphone.jpg",
+    hook:"Um iPhone inteiro dentro de uma janela do Windows.",
+    blurb:"Máquina virtual ARM64 que roda o iOS no PC, com QEMU e desenho pela GPU via Vulkan. Não é espelhamento: não precisa de iPhone.",
+    bullets:["Sobe uma VM ARM64 com o iOS dentro de uma janela","QEMU + Vulkan: o sistema roda de verdade, desenhado pela GPU","Abre Safari, Ajustes, Clima e instala .ipa","Roda até osu! com teclado no lugar do toque","Sem câmera, sem App Store e sem Apple ID","Pede ~150 GB livres e 1–2 h de preparo; AMD tem ruído de áudio"]
+  },
+  {
+    id:"retroarch", name:"RetroArch", owner:"libretro", repo:"libretro/RetroArch",
+    ep:"EP 08", epNum:8, cat:"Retro", stars:14833, forks:2414, license:"GPL-3.0", lang:"C",
+    platforms:"PC · Mac · Linux · Android · iPhone · console", site:"http://www.libretro.com", video:"videos/retroarch.mp4", cover:"capas/retroarch.jpg",
+    hook:"Seu PC virou o videogame retrô que você nunca teve.",
+    blurb:"Frontend libretro que roda NES, SNES, Mega, PS1 e arcade num app só.",
+    bullets:["Um app no lugar da prateleira: NES, SNES, Mega, PS1 e arcade","Quatro menus: XMB, Ozone, GLUI e RGUI","Save state em qualquer ponto, rewind e filtro de TV antiga","Grátis e aberto, GPL-3.0, desde 2010","Não traz jogo nem BIOS: você usa os seus arquivos"]
+  },
+  {
+    id:"zapflow", name:"ZapFlow", owner:"matheusmongarde", repo:"matheusmongarde/zapflow",
+    ep:"EXTRA", epNum:0, cat:"Produtividade", stars:534, forks:165, license:"MIT", lang:"JavaScript",
+    platforms:"PC · VPS · WhatsApp", site:"", video:"videos/zapflow.mp4", cover:"capas/zapflow.jpg",
+    hook:"Seu WhatsApp virou um CRM — rodando no seu PC.",
+    blurb:"Atendimento, funil Kanban, Pix, agenda e agentes de IA no WhatsApp. Grátis, open source e self-hosted.",
+    bullets:["Atendimento + funil Kanban + Pix + agenda","Agentes de IA (Claude, GPT, Gemini)","Conecta por QR code com a API oficial","Sem mensalidade, licença MIT","Roda no seu PC ou num VPS"]
+  },
+  {
+    id:"genact", name:"genact", owner:"svenstaro", repo:"svenstaro/genact",
+    ep:"EP 01", epNum:1, cat:"Diversão", stars:12304, forks:501, license:"MIT", lang:"Rust",
+    platforms:"Terminal · navegador", site:"https://svenstaro.github.io/genact/", video:"videos/achados.mp4", cover:"capas/genact.jpg",
+    hook:"Finge que seu PC está compilando. Muito bem.",
+    blurb:"Gerador de atividade sem sentido: logs, compilações e downloads falsos para fingir que você trabalha.",
+    bullets:["Compila, baixa e hackeia… tudo de mentira","Roda no terminal ou direto no navegador","MIT, feito em Rust","Parte do episódio “4 inúteis e 1 genial”"]
+  },
+  {
+    id:"bongocat", name:"BongoCat", owner:"ayangweb", repo:"ayangweb/BongoCat",
+    ep:"EP 01", epNum:1, cat:"Diversão", stars:25190, forks:1271, license:"Apache-2.0", lang:"Rust",
+    platforms:"Windows · macOS · Linux", site:"", video:"videos/achados.mp4", cover:"capas/bongocat.jpg",
+    hook:"Um gatinho que bate na mesa junto com você.",
+    blurb:"Pet de desktop interativo que acompanha seu teclado e mouse.",
+    bullets:["Reage ao que você digita e clica","Multiplataforma: Windows, macOS e Linux","Tauri + Rust, leve","Parte do episódio “4 inúteis e 1 genial”"]
+  },
+  {
+    id:"clawd", name:"clawd-on-desk", owner:"rullerzhou-afk", repo:"rullerzhou-afk/clawd-on-desk",
+    ep:"EP 01", epNum:1, cat:"Diversão", stars:6912, forks:734, license:"AGPL-3.0", lang:"JavaScript",
+    platforms:"Windows · macOS · Linux", site:"https://clawdondesk.com/", video:"videos/achados.mp4", cover:"capas/clawd.jpg",
+    hook:"Um pet que fica de olho nos seus agentes de IA.",
+    blurb:"Pet em pixel art que acompanha Claude Code, Codex, Cursor e outros agentes — pra você não precisar ficar olhando.",
+    bullets:["Mostra o que o agente está fazendo em tempo real","Claude Code, Codex, Copilot, Cursor e Gemini","Electron + pixel art/SVG","Parte do episódio “4 inúteis e 1 genial”"]
+  },
+  {
+    id:"cleanyourtv", name:"cleanyourtv", owner:"Gathin23", repo:"Gathin23/cleanyourtv",
+    ep:"EP 01", epNum:1, cat:"TV", stars:64560, forks:8575, license:"Outra", lang:"Python",
+    platforms:"Android TV · Google TV · Fire TV", site:"https://cleanyour.tv", video:"videos/achados.mp4", cover:"capas/cleanyourtv.jpg",
+    hook:"Sua Android TV limpa, com cara de Apple TV.",
+    blurb:"Debloat de qualquer Android ou Google TV pelo Wi-Fi, com home no estilo Apple TV.",
+    bullets:["Remove bloatware e anúncios","Home limpa no estilo Apple TV","Funciona em Fire TV, Sony, TCL, Xiaomi","Parte do episódio “4 inúteis e 1 genial”"]
+  },
+  {
+    id:"pake", name:"Pake", owner:"tw93", repo:"tw93/Pake",
+    ep:"EP 01", epNum:1, cat:"Produtividade", stars:64418, forks:13140, license:"GPL-3.0", lang:"Rust",
+    platforms:"macOS · Windows · Linux", site:"https://pake.run", video:"videos/achados.mp4", cover:"capas/pake.jpg",
+    hook:"Qualquer site vira app de desktop em um comando.",
+    blurb:"Transforma um site em app desktop leve com Tauri — sem Electron.",
+    bullets:["Um comando por app","macOS, Windows e Linux","Alternativa leve ao Electron","Parte do episódio “4 inúteis e 1 genial”"]
+  }
+];
+
+const cats = ["Todos", ...Array.from(new Set(REPOS.map(r => r.cat)))];
+const fmt = n => n >= 1000 ? (n/1000).toFixed(1).replace(".", ",") + " mil" : String(n);
+const grid = document.getElementById("grid");
+const chipsEl = document.getElementById("chips");
+const qEl = document.getElementById("q");
+const sortEl = document.getElementById("sort");
+const countEl = document.getElementById("count");
+const modal = document.getElementById("modal");
+const videoEl = document.getElementById("m-video");
+let activeCat = "Todos";
+let current = null;
+
+function starSvg(){ return '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.4L12 17.8 5.5 21.9l1.7-7.4-5.7-5 7.5-.6z"/></svg>'; }
+
+function card(r){
+  return `<article class="card" data-id="${r.id}" tabindex="0" role="button" aria-label="Abrir ${r.name}">
+    <div class="cover">
+      <img src="${r.cover}" alt="Capa do episódio de ${r.name}" loading="lazy" />
+    </div>
+    <div class="card-body">
+      <div class="tags"><span class="tag ep">${r.ep}</span><span class="tag lic">${r.license}</span></div>
+      <div class="owner">${r.owner} /</div>
+      <h3>${r.name}</h3>
+      <p class="hook">${r.hook}</p>
+      <div class="meta">
+        <span class="star">${starSvg()} ${fmt(r.stars)}</span><span class="dot"></span>
+        <span>${r.lang}</span><span class="dot"></span><span>${r.cat}</span>
+        <span class="go">ver →</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q = qEl.value.trim().toLowerCase();
+  let list = REPOS.filter(r => (activeCat === "Todos" || r.cat === activeCat) &&
+    (!q || [r.name,r.owner,r.hook,r.blurb,r.lang,r.cat,r.license,...r.bullets].join(" ").toLowerCase().includes(q)));
+  const s = sortEl.value;
+  if (s === "stars") list.sort((a,b)=>b.stars-a.stars);
+  else if (s === "az") list.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+  else list.sort((a,b)=> b.epNum-a.epNum || b.stars-a.stars);
+  grid.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Nada encontrado. Tenta outro termo.</div>`;
+  countEl.textContent = `${list.length} de ${REPOS.length} achados`;
+  grid.querySelectorAll(".card").forEach(el => {
+    const open = () => openModal(el.dataset.id);
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
+  });
+}
+
+function openModal(id){
+  const r = REPOS.find(x => x.id === id); if(!r) return;
+  current = r;
+  document.getElementById("m-ep").textContent = `${r.ep} · ${r.platforms}`;
+  document.getElementById("m-title").textContent = r.name;
+  document.getElementById("m-repo").textContent = "github.com/" + r.repo;
+  document.getElementById("m-facts").innerHTML =
+    `<span class="fact"><b>${fmt(r.stars)}</b> estrelas</span>` +
+    `<span class="fact"><b>${fmt(r.forks)}</b> forks</span>` +
+    `<span class="fact">${r.lang}</span>` +
+    `<span class="fact">${r.license}</span>` +
+    `<span class="fact">${r.cat}</span>`;
+  document.getElementById("m-blurb").textContent = r.blurb;
+  document.getElementById("m-bullets").innerHTML = r.bullets.map(b=>`<li>${b}</li>`).join("");
+  const gh = document.getElementById("m-github"); gh.href = "https://github.com/" + r.repo;
+  const site = document.getElementById("m-site");
+  if (r.site){ site.href = r.site; site.hidden = false; } else { site.hidden = true; }
+  videoEl.src = r.video;
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  videoEl.play().catch(()=>{});
+}
+
+function closeModal(){
+  modal.hidden = true;
+  videoEl.pause(); videoEl.removeAttribute("src"); videoEl.load();
+  document.body.style.overflow = "";
+  current = null;
+}
+
+document.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeModal));
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !modal.hidden) closeModal(); });
+document.getElementById("m-copy").addEventListener("click", async () => {
+  if(!current) return;
+  const url = "https://github.com/" + current.repo;
+  try{
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(url);
+    else {
+      const ta = document.createElement("textarea");
+      ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    const t = document.getElementById("toast"); t.classList.add("on");
+    setTimeout(()=>t.classList.remove("on"), 1600);
+  }catch(e){}
+});
+
+cats.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "chip" + (c === "Todos" ? " on" : "");
+  b.textContent = c;
+  b.addEventListener("click", () => {
+    activeCat = c;
+    chipsEl.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+
+qEl.addEventListener("input", render);
+sortEl.addEventListener("change", render);
+document.getElementById("st-repos").textContent = REPOS.length;
+document.getElementById("st-eps").textContent = new Set(REPOS.map(r=>r.ep)).size;
+document.getElementById("st-stars").textContent = Math.round(REPOS.reduce((s,r)=>s+r.stars,0)/1000) + " mil";
+document.querySelectorAll(".hero-cta .pink").forEach(a => a.textContent = `Ver os ${REPOS.length} achados ↓`);
+render();
+</script>
+</body>
+</html>

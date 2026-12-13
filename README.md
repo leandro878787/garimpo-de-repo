@@ -1,0 +1,39 @@
+# Garimpo de Repo — site dos achados
+
+Site estático com todos os repositórios que já passaram pelo canal.
+Sem build, sem dependências: `index.html` + `capas/` + `videos/`.
+
+## Rodar local
+
+```powershell
+cd site-garimpo
+python -m http.server 8080
+# abre http://localhost:8080
+```
+
+Também funciona abrindo `index.html` direto no navegador.
+
+## Publicar
+
+### GitHub Pages
+1. Crie um repositório público (ex.: `garimpo-de-repo`).
+2. Envie o conteúdo **desta pasta** para a branch `main`.
+3. No repositório: Settings → Pages → Source: *Deploy from a branch* → `main` / `/ (root)`.
+4. O site fica em `https://SEU-USUARIO.github.io/garimpo-de-repo/`.
+
+### Cloudflare Pages
+1. `npx wrangler pages deploy . --project-name garimpo-de-repo`
+2. Autorize no navegador. O site fica em `https://garimpo-de-repo.pages.dev`.
+   Limite de 25 MB por arquivo — os vídeos daqui têm ~7 MB.
+
+### Netlify Drop
+Arraste esta pasta em <https://app.netlify.com/drop>. Sem conta para testar;
+depois é só reivindicar o site.
+
+## Conteúdo
+
+- `index.html` — página única: busca, filtros, modal com vídeo.
+- `capas/` — capa de cada achado (extraída dos vídeos).
+- `videos/` — episódios em 720×1280, H.264, ~2,3 Mbps (versão web).
+
+Estrelas/forks/licenças: API do GitHub em 13/12/2026.
