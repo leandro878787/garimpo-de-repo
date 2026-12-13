@@ -39,9 +39,11 @@ depois é só reivindicar o site.
 
 ## Conteúdo
 
-- `index.html` — página única: busca, filtros, modal com vídeo.
+- `index.html` — página única: hero com o último achado, ficha, busca, filtros, placas e modal com vídeo.
 - `capas/` — capa de cada achado (extraída dos vídeos).
 - `videos/` — episódios em 720×1280, H.264, ~2,3 Mbps (versão web).
-- Animações: GSAP 3 + Flip (CDN jsDelivr) — FLIP ao filtrar/ordenar e timeline do modal.
+- `fonts/` — Inter em WOFF2 (latin e latin-ext), servida localmente.
+- `og.jpg` — cartão social 1200×630 usado em `og:image`.
+- Animações: hero e reveals em CSS; GSAP 3 + Flip (CDN jsDelivr) só no FLIP ao filtrar/ordenar e na timeline do modal. Com `prefers-reduced-motion`, tudo vira fade ou nada.
 
 Estrelas/forks/licenças: API do GitHub em 13/12/2026.
