@@ -3,7 +3,9 @@
 **No ar:** https://leandro878787.github.io/garimpo-de-repo/
 
 Site estático com todos os repositórios que já passaram pelo canal.
-Sem build, sem dependências: `index.html` + `capas/` + `videos/`.
+Sem build: `index.html` + `capas/` + `videos/`. As animações usam GSAP via CDN
+(carregado com `defer`); se o CDN falhar ou o sistema pedir menos movimento, o
+site funciona igual, só que sem transição.
 
 ## Rodar local
 
@@ -40,5 +42,6 @@ depois é só reivindicar o site.
 - `index.html` — página única: busca, filtros, modal com vídeo.
 - `capas/` — capa de cada achado (extraída dos vídeos).
 - `videos/` — episódios em 720×1280, H.264, ~2,3 Mbps (versão web).
+- Animações: GSAP 3 + Flip (CDN jsDelivr) — FLIP ao filtrar/ordenar e timeline do modal.
 
 Estrelas/forks/licenças: API do GitHub em 13/12/2026.

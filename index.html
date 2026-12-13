@@ -148,6 +148,7 @@
   /* modal */
   .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px}
   .modal[hidden]{display:none}
+  .modal.gsap .sheet{animation:none}
   .modal-bg{position:absolute;inset:0;background:rgba(24,6,36,.82);backdrop-filter:blur(8px)}
   .sheet{position:relative;width:min(1020px,100%);max-height:90vh;display:grid;grid-template-columns:340px 1fr;gap:0;
     background:#2E0F44;border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.75);
@@ -458,7 +459,7 @@ let current = null;
 function starSvg(){ return '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.4L12 17.8 5.5 21.9l1.7-7.4-5.7-5 7.5-.6z"/></svg>'; }
 
 function card(r){
-  return `<article class="card" data-id="${r.id}" tabindex="0" role="button" aria-label="Abrir ${r.name}">
+  return `<article class="card" data-id="${r.id}" data-flip-id="${r.id}" tabindex="0" role="button" aria-label="Abrir ${r.name}">
     <div class="cover">
       <img src="${r.cover}" alt="Capa do episódio de ${r.name}" loading="lazy" />
     </div>
@@ -476,7 +477,48 @@ function card(r){
   </article>`;
 }
 
-function render(){
+function canAnimate(){
+  return !!(window.gsap && window.Flip) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+const cardEls = new Map();
+let emptyEl = null;
+
+function getCard(r){
+  let el = cardEls.get(r.id);
+  if (el) return el;
+  const wrap = document.createElement("div");
+  wrap.innerHTML = card(r).trim();
+  el = wrap.firstElementChild;
+  el.addEventListener("click", () => openModal(r.id));
+  el.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openModal(r.id); } });
+  cardEls.set(r.id, el);
+  return el;
+}
+
+function layout(list){
+  const ids = new Set(list.map(r => r.id));
+  cardEls.forEach((el, id) => { if (!ids.has(id)) el.style.display = "none"; });
+  list.forEach(r => {
+    const el = getCard(r);
+    el.style.display = "";
+    el.style.opacity = "";
+    grid.appendChild(el);
+  });
+  if (!list.length) {
+    if (!emptyEl) {
+      emptyEl = document.createElement("div");
+      emptyEl.className = "empty";
+      emptyEl.textContent = "Nada encontrado. Tenta outro termo.";
+    }
+    grid.appendChild(emptyEl);
+  } else if (emptyEl && emptyEl.parentNode) {
+    emptyEl.remove();
+  }
+  countEl.textContent = `${list.length} de ${REPOS.length} achados`;
+}
+
+function render(animate){
   const q = qEl.value.trim().toLowerCase();
   let list = REPOS.filter(r => (activeCat === "Todos" || r.cat === activeCat) &&
     (!q || [r.name,r.owner,r.hook,r.blurb,r.lang,r.cat,r.license,...r.bullets].join(" ").toLowerCase().includes(q)));
@@ -484,14 +526,23 @@ function render(){
   if (s === "stars") list.sort((a,b)=>b.stars-a.stars);
   else if (s === "az") list.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
   else list.sort((a,b)=> b.epNum-a.epNum || b.stars-a.stars);
-  grid.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Nada encontrado. Tenta outro termo.</div>`;
-  countEl.textContent = `${list.length} de ${REPOS.length} achados`;
-  grid.querySelectorAll(".card").forEach(el => {
-    const open = () => openModal(el.dataset.id);
-    el.addEventListener("click", open);
-    el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
-  });
+
+  const visible = [...grid.querySelectorAll(".card")].filter(el => el.style.display !== "none");
+  const state = (animate && canAnimate() && visible.length) ? window.Flip.getState(visible) : null;
+
+  layout(list);
+
+  if (state && list.length) {
+    window.Flip.from(state, { duration: .4, ease: "power3.out", absolute: true });
+    const entering = list.map(r => getCard(r)).filter(el => !visible.includes(el));
+    if (entering.length) {
+      window.gsap.fromTo(entering, { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: .3, ease: "power2.out", stagger: .02, clearProps: "opacity,transform" });
+    }
+  }
 }
+
+let modalTl = null, closing = false;
 
 function openModal(id){
   const r = REPOS.find(x => x.id === id); if(!r) return;
@@ -511,16 +562,39 @@ function openModal(id){
   const site = document.getElementById("m-site");
   if (r.site){ site.href = r.site; site.hidden = false; } else { site.hidden = true; }
   videoEl.src = r.video;
+  if (modalTl) { modalTl.kill(); modalTl = null; }
+  closing = false;
   modal.hidden = false;
   document.body.style.overflow = "hidden";
   videoEl.play().catch(()=>{});
+  if (canAnimate()) {
+    modal.classList.add("gsap");
+    modalTl = window.gsap.timeline({ defaults: { ease: "power3.out" } })
+      .fromTo(".modal-bg", { opacity: 0 }, { opacity: 1, duration: .2 }, 0)
+      .fromTo(".sheet", { opacity: 0, y: 30, scale: .99 }, { opacity: 1, y: 0, scale: 1, duration: .3 }, .02)
+      .fromTo(".details > *", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .26, stagger: .03 }, .08);
+  } else {
+    modal.classList.remove("gsap");
+  }
 }
 
 function closeModal(){
-  modal.hidden = true;
-  videoEl.pause(); videoEl.removeAttribute("src"); videoEl.load();
-  document.body.style.overflow = "";
-  current = null;
+  if (modal.hidden || closing) return;
+  const done = () => {
+    modal.hidden = true;
+    modal.classList.remove("gsap");
+    videoEl.pause(); videoEl.removeAttribute("src"); videoEl.load();
+    document.body.style.overflow = "";
+    current = null;
+    closing = false;
+  };
+  if (modalTl && window.gsap) {
+    closing = true;
+    modalTl.eventCallback("onReverseComplete", done);
+    modalTl.timeScale(2.4).reverse();
+  } else {
+    done();
+  }
 }
 
 document.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeModal));
@@ -547,18 +621,20 @@ cats.forEach(c => {
   b.addEventListener("click", () => {
     activeCat = c;
     chipsEl.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
-    render();
+    render(true);
   });
   chipsEl.appendChild(b);
 });
 
-qEl.addEventListener("input", render);
-sortEl.addEventListener("change", render);
+qEl.addEventListener("input", () => render(false));
+sortEl.addEventListener("change", () => render(true));
 document.getElementById("st-repos").textContent = REPOS.length;
 document.getElementById("st-eps").textContent = new Set(REPOS.map(r=>r.ep)).size;
 document.getElementById("st-stars").textContent = Math.round(REPOS.reduce((s,r)=>s+r.stars,0)/1000) + " mil";
 document.querySelectorAll(".hero-cta .pink").forEach(a => a.textContent = `Ver os ${REPOS.length} achados ↓`);
 render();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Flip.min.js" defer></script>
 </body>
 </html>
