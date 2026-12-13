@@ -560,7 +560,10 @@ document.addEventListener("keydown", trapFocus);
 
 function openModal(id){
   const r = REPOS.find(x => x.id === id); if(!r) return;
-  lastFocus = document.activeElement;
+  const trigger = document.activeElement;
+  lastFocus = (trigger && trigger.classList && trigger.classList.contains("card"))
+    ? trigger
+    : grid.querySelector('.card[data-id="' + id + '"]');
   current = r;
   document.getElementById("m-ep").textContent = `${r.ep} · ${r.platforms}`;
   document.getElementById("m-title").textContent = r.name;
