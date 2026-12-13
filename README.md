@@ -1,5 +1,7 @@
 # Garimpo de Repo — site dos achados
 
+**No ar:** https://leandro878787.github.io/garimpo-de-repo/
+
 Site estático com todos os repositórios que já passaram pelo canal.
 Sem build, sem dependências: `index.html` + `capas/` + `videos/`.
 
@@ -14,6 +16,9 @@ python -m http.server 8080
 Também funciona abrindo `index.html` direto no navegador.
 
 ## Publicar
+
+O site já está publicado no GitHub Pages a partir da branch `main` (raiz).
+Para atualizar, é só commitar e dar `git push` — o Pages reconstrói sozinho em ~1 minuto.
 
 ### GitHub Pages
 1. Crie um repositório público (ex.: `garimpo-de-repo`).
